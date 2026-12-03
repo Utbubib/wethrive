@@ -1,0 +1,15 @@
+{
+  "name": "wethrive-build",
+  "private": true,
+  "description": "Dev-only: compiles Tailwind into app/app.css. Nothing here ships to the browser.",
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i src/app.src.css -o app/app.css --minify",
+    "test": "node app/test/logic.test.js",
+    "serve": "py -m http.server 8123 --directory app"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.7",
+    "tailwindcss": "^3.4.17"
+  }
+}

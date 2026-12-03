@@ -1,0 +1,4 @@
+node_modules/
+stitch_export/
+*.zip
+.claude/

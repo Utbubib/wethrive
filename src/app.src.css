@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* From the Stitch screens' own <style> blocks. */
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+::-webkit-scrollbar { display: none; }
+
+/* Fonts per screen group, as each Stitch screen sets them:
+   fx-a (Welcome, Profile): serif display and headlines; fx-b (Pick, Check-In, Your Exercise, In Progress,
+   Mood After): Plus Jakarta Sans throughout; fx-c (Result, History, Library, Support): serif display only. */
+:root, .fx-b { --f-display: 'Plus Jakarta Sans', system-ui, sans-serif; --f-headline: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.fx-a { --f-display: 'Fraunces', Georgia, serif; --f-headline: 'Fraunces', Georgia, serif; }
+.fx-c { --f-display: 'Fraunces', Georgia, serif; --f-headline: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal; font-style: normal; font-size: 24px; line-height: 1;
+  letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap;
+  word-wrap: normal; direction: ltr; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0; user-select: none;
+}
+
+.paper-grain-overlay {
+  background-image: radial-gradient(rgba(27, 28, 24, 0.035) 1px, transparent 0), radial-gradient(rgba(232, 106, 51, 0.025) 1px, transparent 0);
+  background-size: 24px 24px; background-position: 0 0, 12px 12px;
+}
+
+.lined-paper {
+  background-color: #fdfbf7;
+  background-image: repeating-linear-gradient(transparent, transparent 39px, rgba(203, 196, 209, 0.45) 39px, rgba(203, 196, 209, 0.45) 40px);
+  background-attachment: local; line-height: 40px;
+}
+
+input[type="range"].mood-slider { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+input[type="range"].mood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 9999px; background: #E86A33;
+  border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(232, 106, 51, 0.45); transition: transform 0.15s ease;
+}
+input[type="range"].mood-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
+input[type="range"].mood-slider::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 9999px; background: #E86A33; border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(232, 106, 51, 0.45); transition: transform 0.15s ease;
+}
+
+/* Check-In slider: the mockup relies on the browser's default thumb; give it one that also shows on phones. */
+input[type="range"].home-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 9999px; background: #20034e; border: 0;
+}
+input[type="range"].home-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 9999px; background: #20034e; border: 0; }
+
+button:disabled, [aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Phones ---------- */
+/* The decorative blurred shapes are wider than a phone screen; without this the page pans sideways. */
+html { overflow-x: hidden; }
+#app { overflow-x: clip; }
+/* Landscape phones with a notch (index.html sets viewport-fit=cover). */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+@media (pointer: coarse) {
+  /* Small text buttons keep their look and get a finger-sized hit area (.tap-y: taller only, for buttons in a tight row). */
+  .tap, .tap-y { position: relative; }
+  .tap::before, .tap-y::before { content: ''; position: absolute; inset: -12px -8px; }
+  .tap-y::before { inset: -10px 0; }
+  .chip-toggle, .feeling-chip, .filter-chip { min-height: 44px; }
+  /* Check-In slider: a 44px touch strip around the 12px track, and a bigger thumb. */
+  input[type="range"].home-slider { box-sizing: content-box; padding: 16px 0; margin: -16px 0; background-clip: content-box; border-radius: 8px / 24px; }
+  input[type="range"].home-slider::-webkit-slider-thumb { width: 28px; height: 28px; }
+  input[type="range"].home-slider::-moz-range-thumb { width: 28px; height: 28px; }
+  /* Mood After slider: same idea, the input already lies over its track. */
+  input[type="range"].mood-slider { top: -10px; bottom: -10px; height: auto; }
+}
